@@ -1,9 +1,9 @@
 <!-- Hero and every other generated image are rebuilt daily by .github/workflows/refresh-profile.yml. -->
-<!-- Narrow screens get the stacked layout; the wide one shrinks its text to about 5px on a phone. -->
+<!-- Use the stacked hero on phones and beside GitHub's tablet sidebar, where the wide hero's text becomes too small. -->
 <!-- No outer <a> here: GitHub wraps the <img> in its own link, and nesting the two breaks the <picture>. -->
 <p>
 <picture>
-  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/weihanchen0725/weihanchen0725/main/assets/hero-compact.svg">
+  <source media="(max-width: 600px), (min-width: 768px) and (max-width: 1023px)" srcset="https://raw.githubusercontent.com/weihanchen0725/weihanchen0725/main/assets/hero-compact.svg">
   <img alt="Terminal session. whoami prints Wei-Han Chen, software engineer at Supermicro in Santa Clara, California. A Web Forms to React migration stops at 99 percent: ETA, please stop asking. A 3D sphere of his stack rotates beside it." src="./assets/hero.svg" width="100%">
 </picture>
 </p>
