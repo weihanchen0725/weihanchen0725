@@ -8,6 +8,16 @@
 </picture>
 </p>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/weihanchen0725/weihanchen0725/main/assets/snake-dark.svg">
+  <img alt="An animated snake stays inside the contribution grid and grows by one segment for each green cell it consumes. Each round restarts after the grid is cleared." src="./assets/snake-light.svg" width="100%">
+</picture>
+
+<!-- An SVG keeps GitHub's Mermaid pan/zoom toolbar from covering the final node on phones. -->
+<img alt="Animated migration workflow. Open a page, check for Web Forms, write the React version, retire the old page, and repeat." src="./assets/workflow.svg" width="480" height="566" loading="lazy" decoding="async">
+
+<a href="https://weihanchen0725.github.io/weihanchen0725/" title="Open the interactive 3D contribution calendar"><img alt="3D contribution calendar. Open the interactive calendar to rotate, zoom, and inspect individual days." src="./profile-3d-contrib/profile-terminal.svg" width="100%"></a>
+
 <!-- HTML paragraphs keep icon rows inline across GitHub's Markdown renderers. -->
 <p>
 <a href="https://weihanchen0725-portfolio.vercel.app/" title="Portfolio"><img alt="Portfolio" title="Portfolio" src="https://img.shields.io/badge/Portfolio-161b22?style=for-the-badge&logo=vercel&logoColor=5af78e"></a>
@@ -15,20 +25,6 @@
 <a href="mailto:weihanchen0725@gmail.com" title="Email"><img alt="Email" title="Email" src="https://img.shields.io/badge/Email-161b22?style=for-the-badge&logo=gmail&logoColor=5af78e"></a>
 <a href="https://github.com/weihanchen0725" title="GitHub"><img alt="GitHub" title="GitHub" src="https://img.shields.io/badge/GitHub-161b22?style=for-the-badge&logo=github&logoColor=5af78e"></a>
 </p>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/weihanchen0725/weihanchen0725/main/assets/snake-dark.svg">
-  <img alt="An animated snake stays inside the contribution grid and grows by one segment for each green cell it consumes. Each round restarts after the grid is cleared." src="./assets/snake-light.svg" width="100%">
-</picture>
-
-## Workflow
-
-<!-- An SVG keeps GitHub's Mermaid pan/zoom toolbar from covering the final node on phones. -->
-<img alt="Animated migration workflow. Open a page, check for Web Forms, write the React version, retire the old page, and repeat." src="./assets/workflow.svg" width="480" height="566" loading="lazy" decoding="async">
-
-<a href="https://weihanchen0725.github.io/weihanchen0725/" title="Open the interactive 3D contribution calendar"><img alt="3D contribution calendar. Open the interactive calendar to rotate, zoom, and inspect individual days." src="./profile-3d-contrib/profile-terminal.svg" width="100%"></a>
-
-<img alt="GitHub metrics for weihanchen0725, presented as a terminal session" src="./assets/metrics.svg">
 
 <p>
 <a href="https://github.com/features/copilot" title="GitHub Copilot"><img alt="GitHub Copilot" title="GitHub Copilot" src="https://img.shields.io/badge/Copilot-161b22?style=for-the-badge&logo=githubcopilot&logoColor=5af78e"></a>

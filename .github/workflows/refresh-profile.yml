@@ -3,7 +3,6 @@
 #   profile-3d-contrib/profile-terminal.svg   3D contribution calendar (yoshi389111/github-profile-3d-contrib)
 #   assets/snake-dark.svg, snake-light.svg    collision-free growing snake (.github/profile/render-snake.mjs)
 #   assets/contributions.json                public contribution data for the snake and interactive page
-#   assets/metrics.svg                        lowlighter/metrics, only once the METRICS_TOKEN secret exists
 name: Refresh profile
 
 on:
@@ -37,9 +36,6 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    env:
-      # `if:` cannot read secrets directly; mirroring the secret into env lets the metrics steps skip cleanly.
-      METRICS_TOKEN: ${{ secrets.METRICS_TOKEN }}
     steps:
       - uses: actions/checkout@v7
 
@@ -75,28 +71,6 @@ jobs:
           npm run fetch-data
           npm run render-snake
           npm run build-page
-
-      # lowlighter/metrics rejects GITHUB_TOKEN because it reads data outside this repository.
-      # It needs a classic personal access token (no scopes required) stored as the METRICS_TOKEN secret.
-      # Until then these two steps skip and assets/metrics.svg keeps its placeholder.
-      - name: Metrics
-        if: env.METRICS_TOKEN != ''
-        uses: lowlighter/metrics@v3.34
-        with:
-          token: ${{ secrets.METRICS_TOKEN }}
-          user: ${{ github.repository_owner }}
-          template: terminal
-          filename: metrics.svg
-          # Render only; the commit step below publishes it with everything else.
-          output_action: none
-          base: header, activity, community, repositories
-          config_timezone: America/Los_Angeles
-          plugin_languages: yes
-
-      - name: Collect metrics render
-        if: env.METRICS_TOKEN != ''
-        # The metrics container writes as root into /metrics_renders.
-        run: sudo cp /metrics_renders/metrics.svg assets/metrics.svg && sudo chown "$(id -u):$(id -g)" assets/metrics.svg
 
       - name: Commit
         run: |

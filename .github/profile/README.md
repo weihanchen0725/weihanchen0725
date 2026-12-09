@@ -18,7 +18,7 @@ The workflow fetches a fresh snapshot with its repository-scoped `GITHUB_TOKEN`.
 
 GitHub controls image loading in the README and strips its `loading` attribute. The linked page uses native lazy loading for the workflow diagram and loads three.js only after the visitor selects "Explore in 3D". Per-tool hover titles work on the individual README images, not inside the hero SVG loaded as an image.
 
-GitHub Pages must use GitHub Actions as its build source. The optional metrics step still requires a `METRICS_TOKEN` secret. Its absence does not block the rest of the workflow.
+GitHub Pages must use GitHub Actions as its build source.
 
 ## Asset sources
 
