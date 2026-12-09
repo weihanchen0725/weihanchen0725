@@ -1,13 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="566" viewBox="0 0 480 566" role="img" aria-labelledby="title desc">
 <title id="title">Production workflow</title>
 <desc id="desc">Open a page. Is it Web Forms? If yes, stare at it, write the React version, retire the old page, and repeat. If no, go get coffee.</desc>
-<!-- A static SVG avoids GitHub's Mermaid toolbar covering nodes on narrow screens. -->
+<!-- SVG animation works in README images without GitHub's Mermaid toolbar. -->
 <style>
 text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:20px;fill:#e6edf3;text-anchor:middle}
 .node{fill:#0d1117;stroke:#5af78e;stroke-width:1.5}
 .pause{fill:#161b22;stroke:#8b949e}
 .edge{fill:none;stroke:#8b949e;stroke-width:1.5;stroke-linejoin:round;marker-end:url(#arrow)}
 .branch{fill:#5af78e;font-size:18px}
+.edge path{stroke-dasharray:6 5;animation:flow 1.2s linear infinite}
+.active{animation:visit 10s steps(1) infinite;animation-delay:var(--delay,0s)}
+@keyframes flow{to{stroke-dashoffset:-22}}
+@keyframes visit{0%,19%{fill:#12432b;stroke:#5af78e}20%,100%{fill:#0d1117}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.edge path{stroke-dasharray:none}}
 </style>
 <defs>
   <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -29,18 +34,18 @@ text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",mo
   <path d="M64 510H30V88H64"/>
   <path d="M300 186H394V274"/>
 </g>
-<rect class="node" x="64" y="64" width="232" height="48" rx="6"/>
+<rect class="node active" x="64" y="64" width="232" height="48" rx="6"/>
 <text x="180" y="95">Open a page</text>
-<path class="node" d="M80 150H280L300 186L280 222H80L60 186Z"/>
+<path class="node active" style="--delay:2s" d="M80 150H280L300 186L280 222H80L60 186Z"/>
 <text x="180" y="193" style="font-size:19px">Is it Web Forms?</text>
 <text class="branch" x="204" y="254">yes</text>
 <text class="branch" x="347" y="175">no</text>
-<rect class="node pause" x="64" y="274" width="232" height="48" rx="6"/>
+<rect class="node pause active" style="--delay:4s" x="64" y="274" width="232" height="48" rx="6"/>
 <text x="180" y="305">Stare at it</text>
 <rect class="node pause" x="328" y="274" width="132" height="72" rx="6"/>
 <text x="394" y="304">Go get<tspan x="394" dy="26">coffee</tspan></text>
-<rect class="node" x="64" y="366" width="232" height="68" rx="6"/>
+<rect class="node active" style="--delay:6s" x="64" y="366" width="232" height="68" rx="6"/>
 <text x="180" y="393">Write the<tspan x="180" dy="26">React version</tspan></text>
-<rect class="node" x="64" y="478" width="232" height="64" rx="6"/>
+<rect class="node active" style="--delay:8s" x="64" y="478" width="232" height="64" rx="6"/>
 <text x="180" y="503">Retire the<tspan x="180" dy="26">old page</tspan></text>
 </svg>

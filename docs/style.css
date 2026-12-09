@@ -1,0 +1,76 @@
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./assets/JetBrainsMono-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --background: #0d1117;
+  --panel: #161b22;
+  --border: #30363d;
+  --text: #e6edf3;
+  --muted: #a4adb8;
+  --accent: #5af78e;
+  font-family: "JetBrains Mono", monospace;
+  color: var(--text);
+  background: var(--background);
+  line-height: 1.65;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+::selection { color: var(--background); background: var(--accent); }
+a { color: var(--accent); text-underline-offset: .22em; }
+a:hover { color: var(--text); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+header, main, footer { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+header, footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+header { padding-block: 28px; border-bottom: 1px solid var(--border); font-size: 14px; }
+.identity { color: var(--text); text-decoration: none; }
+main { padding-block: 56px 80px; }
+h1 { margin: 0 0 16px; font-size: clamp(30px, 5vw, 56px); line-height: 1.15; letter-spacing: -.03em; overflow-wrap: anywhere; }
+h2 { font-size: clamp(24px, 3vw, 30px); line-height: 1.3; margin-top: 0; }
+p { max-width: 70ch; }
+.intro { color: var(--muted); margin-block: 0 24px; }
+#snapshot-status { margin-block: 0 20px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.calendar { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+.terminal-bar { padding: 12px 20px; background: var(--panel); font-size: 14px; }
+.terminal-bar span { color: var(--accent); }
+.plot { min-width: 0; height: clamp(360px, 42vw, 460px); position: relative; }
+#fallback { display: block; width: 100%; height: 100%; object-fit: contain; }
+#scene, #scene canvas { display: block; width: 100%; height: 100%; }
+#scene { position: absolute; inset: 0; }
+#scene canvas { touch-action: none; }
+#activate { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); white-space: nowrap; background: var(--accent); color: var(--background); border-color: var(--accent); }
+button { min-height: 44px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 6px; background: var(--panel); color: var(--text); font: inherit; font-size: 14px; cursor: pointer; transition: background-color 150ms; }
+button:hover { background: #24352b; }
+button:disabled { opacity: .65; cursor: wait; }
+#controls { border-top: 1px solid var(--border); padding: 20px; }
+.view-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.day-control { margin-top: 24px; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 8px 20px; }
+.day-control input { min-width: 0; width: 100%; min-height: 44px; accent-color: var(--accent); cursor: pointer; }
+.day-control output { grid-column: 1 / -1; font-variant-numeric: tabular-nums; color: var(--accent); }
+.hint { color: var(--muted); font-size: 13px; margin-bottom: 0; }
+#error { color: #ffb3ad; }
+details { margin-block: 28px; }
+summary { cursor: pointer; min-height: 44px; padding-block: 10px; }
+.table-scroll { overflow: auto; max-height: 360px; border: 1px solid var(--border); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+caption { text-align: left; padding: 16px; color: var(--muted); }
+th, td { text-align: left; padding: 10px 16px; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+th { background: var(--panel); }
+.workflow { margin-top: 80px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: 48px; align-items: start; }
+.workflow p { color: var(--muted); }
+.workflow img { max-width: 100%; height: auto; display: block; }
+footer { border-top: 1px solid var(--border); padding-block: 24px; font-size: 12px; color: var(--muted); }
+.skip { position: fixed; top: 8px; left: 16px; z-index: 2; background: var(--background); clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
+.skip:focus { clip-path: none; width: auto; height: auto; padding: 12px; }
+@media (max-width: 720px) {
+  header, main, footer { width: calc(100% - 32px); }
+  main { padding-block: 36px 48px; }
+  .workflow { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 56px; }
+  .workflow img { width: 480px; }
+  .day-control { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  #controls { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

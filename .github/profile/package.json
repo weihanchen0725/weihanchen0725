@@ -4,7 +4,11 @@
   "type": "module",
   "description": "Renders the animated SVGs used by the profile README.",
   "scripts": {
-    "render": "node render-hero.mjs --layout wide && node render-hero.mjs --layout compact"
+    "render": "node render-hero.mjs --layout wide && node render-hero.mjs --layout compact",
+    "fetch-data": "node fetch-contributions.mjs",
+    "render-snake": "node render-snake.mjs",
+    "build-page": "node build-page.mjs",
+    "test": "node --test *.test.mjs"
   },
   "dependencies": {
     "subset-font": "^2.10.0",

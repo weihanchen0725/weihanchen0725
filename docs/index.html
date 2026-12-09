@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore Wei-Han Chen's public GitHub contributions in 3D.">
+  <title>Contributions | Wei-Han Chen</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+  <script type="module" src="./page.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#calendar">Skip to the calendar</a>
+  <header>
+    <a class="identity" href="https://github.com/weihanchen0725">Wei-Han Chen</a>
+    <a href="https://github.com/weihanchen0725/weihanchen0725">View the repository</a>
+  </header>
+  <main>
+    <section aria-labelledby="heading">
+      <h1 id="heading">Contributions</h1>
+      <p class="intro">Explore my public GitHub activity. Each column represents one week. Each block represents one day.</p>
+      <p id="snapshot-status" role="status">Loading contribution data...</p>
+      <div id="calendar" class="calendar" tabindex="-1">
+        <div class="terminal-bar"><span aria-hidden="true">$</span> github contributions</div>
+        <div class="plot">
+          <img id="fallback" alt="Static 3D contribution calendar" src="./assets/contributions.svg" width="1280" height="850">
+          <div id="scene" hidden></div>
+          <button id="activate" type="button" disabled>Loading data...</button>
+        </div>
+        <div id="controls" hidden>
+          <div class="view-controls" aria-label="Calendar view controls">
+            <button type="button" id="rotate-left" title="Rotate the calendar left">Rotate left</button>
+            <button type="button" id="rotate-right" title="Rotate the calendar right">Rotate right</button>
+            <button type="button" id="zoom-in" title="Zoom into the calendar">Zoom in</button>
+            <button type="button" id="zoom-out" title="Zoom out of the calendar">Zoom out</button>
+            <button type="button" id="reset" title="Restore the initial camera view">Reset view</button>
+          </div>
+          <div class="day-control">
+            <label for="day">Select a day</label>
+            <input id="day" type="range" min="0" max="0" value="0">
+            <output id="selected-day" for="day" aria-live="polite"></output>
+          </div>
+          <p class="hint">Drag to rotate. Scroll or pinch to zoom. Select a block for its date and count, or use the day slider.</p>
+        </div>
+      </div>
+      <p id="error" role="alert" hidden></p>
+      <noscript><p>JavaScript is required for the interactive view. The static calendar above remains available.</p></noscript>
+      <details id="daily-data" hidden>
+        <summary>Daily contribution data</summary>
+        <div class="table-scroll" tabindex="0" aria-label="Scrollable daily contribution table">
+          <table><caption>Daily counts from the GitHub contribution calendar</caption><thead><tr><th scope="col">Date</th><th scope="col">Contributions</th></tr></thead><tbody id="data-rows"></tbody></table>
+        </div>
+      </details>
+    </section>
+    <section class="workflow" aria-labelledby="workflow-heading">
+      <div>
+        <h2 id="workflow-heading">Migration workflow</h2>
+        <p>I replace one Web Forms page at a time. The existing application stays in service during the migration.</p>
+        <p>The diagram loads when it approaches the viewport. It stays still when reduced motion is enabled.</p>
+      </div>
+      <img alt="Migration workflow. Open a page, check for Web Forms, write its React replacement, retire the old page, and repeat." src="./assets/workflow.svg" width="480" height="566" loading="lazy" decoding="async">
+    </section>
+  </main>
+  <footer><a href="https://github.com/weihanchen0725">Return to my GitHub profile</a><span>Built with three.js. Data refreshes daily.</span></footer>
+</body>
+</html>

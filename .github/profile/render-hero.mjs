@@ -66,7 +66,7 @@ const TITLE_H = 44;
 const PAD_X = L.pad;
 const SPHERE = L.sphere;
 
-// Same icon set as the static skillicons row in the README, so the two never disagree.
+// The sphere uses a selection of the tools listed individually in the README.
 const ICONS = [
   "react", "ts", "cs", "dotnet", "nextjs", "postgres", "docker", "linux",
   "vercel", "github", "materialui", "tailwind", "js", "java", "git", "githubactions",

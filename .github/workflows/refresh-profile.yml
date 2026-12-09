@@ -1,7 +1,8 @@
 # Regenerates every image the profile README embeds, then commits them in a single commit.
 #   assets/hero.svg, assets/hero-compact.svg  three.js terminal hero (.github/profile/render-hero.mjs)
 #   profile-3d-contrib/profile-terminal.svg   3D contribution calendar (yoshi389111/github-profile-3d-contrib)
-#   assets/snake-dark.svg, snake-light.svg    contribution snake (Platane/snk)
+#   assets/snake-dark.svg, snake-light.svg    collision-free growing snake (.github/profile/render-snake.mjs)
+#   assets/contributions.json                public contribution data for the snake and interactive page
 #   assets/metrics.svg                        lowlighter/metrics, only once the METRICS_TOKEN secret exists
 name: Refresh profile
 
@@ -17,9 +18,13 @@ on:
       - ".github/profile/**"
       - ".github/profile-3d.json"
       - ".github/workflows/refresh-profile.yml"
+      - "docs/**"
+      - "assets/workflow.svg"
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 # A second run waits for the first instead of racing it to push.
 concurrency:
@@ -29,6 +34,9 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     env:
       # `if:` cannot read secrets directly; mirroring the secret into env lets the metrics steps skip cleanly.
       METRICS_TOKEN: ${{ secrets.METRICS_TOKEN }}
@@ -55,15 +63,18 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           npm ci
+          npm test
           npm run render
 
-      - name: Contribution snake
-        uses: Platane/snk/svg-only@v3
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            assets/snake-dark.svg?palette=github-dark&color_snake=#5af78e&color_dots=#161b22,#12432b,#1d7a45,#2fbf65,#5af78e
-            assets/snake-light.svg?palette=github-light&color_snake=#1a7f37
+      # The repository token cannot read private repositories elsewhere on the account.
+      - name: Contribution data and snake
+        working-directory: .github/profile
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          npm run fetch-data
+          npm run render-snake
+          npm run build-page
 
       # lowlighter/metrics rejects GITHUB_TOKEN because it reads data outside this repository.
       # It needs a classic personal access token (no scopes required) stored as the METRICS_TOKEN secret.
@@ -100,3 +111,15 @@ jobs:
           # Rebase in case main moved while the images were rendering.
           git pull --rebase
           git push
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload interactive page
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .pages
+
+      - name: Deploy interactive page
+        id: deployment
+        uses: actions/deploy-pages@v4
