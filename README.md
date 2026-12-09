@@ -98,10 +98,11 @@ Recovered from an unsecured staging environment. Not for distribution.
 ## Workflow
 
 <!-- Plain 'monospace' on purpose: with a font stack, mermaid measures labels in one font and draws them in another, clipping them. -->
+<!-- Top-to-bottom with a hexagon decision keeps the chart narrower than GitHub's viewer, so its corner pan/zoom controls sit beside the chart instead of over the last node, and it stays legible on phones. -->
 ```mermaid
 %%{init: {'theme':'base','themeVariables':{'primaryColor':'#0d1117','primaryTextColor':'#e6edf3','primaryBorderColor':'#5af78e','lineColor':'#8b949e','textColor':'#8b949e','edgeLabelBackground':'#0d1117','fontFamily':'monospace'},'flowchart':{'curve':'linear','wrappingWidth':280}}}%%
-flowchart LR
-    A["Open a page"] --> B{"Is it Web Forms?"}
+flowchart TB
+    A["Open a page"] --> B{{"Is it Web Forms?"}}
     B -->|"yes"| C["Stare at it"]
     C --> D["Write the React version"]
     D --> E["Retire the old page"]
