@@ -22,8 +22,8 @@ GitHub Pages must use GitHub Actions as its build source. The optional metrics s
 
 ## Asset sources
 
-- Skill icons: [Skill Icons](https://skillicons.dev/).
+- Skill icons: [Skill Icons](https://skillicons.dev/), with its license in `assets/skillicons-LICENSE.txt`.
 - SQL Server: [Devicon](https://github.com/devicons/devicon/tree/master/icons/microsoftsqlserver), with its license in `assets/devicon-LICENSE.txt` at the repository root.
-- Badges: [Shields](https://shields.io/).
+- Badges: [Shields](https://shields.io/). OpenAI and xAI logos: [Lobe Icons](https://github.com/lobehub/lobe-icons), with its license in `assets/lobe-icons-LICENSE.txt`.
 - Fonts: JetBrains Mono, with its license beside the font files.
 - The page build copies three.js and its license from the installed package.

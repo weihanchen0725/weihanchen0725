@@ -16,57 +16,6 @@
 <a href="https://github.com/weihanchen0725" title="GitHub"><img alt="GitHub" title="GitHub" src="https://img.shields.io/badge/GitHub-161b22?style=for-the-badge&logo=github&logoColor=5af78e"></a>
 </p>
 
-## Executive summary
-
-I replace legacy C# Web Forms pages with React, TypeScript, and ASP.NET Core while keeping the existing applications in service.
-
-## Instruments of choice
-
-<!-- Separate images give each tool its own accessible name and native hover title. -->
-### Languages
-
-<p>
-<a href="https://www.typescriptlang.org/" title="TypeScript"><img alt="TypeScript" title="TypeScript" src="https://skillicons.dev/icons?i=ts" width="48" height="48"></a>
-<a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" title="JavaScript"><img alt="JavaScript" title="JavaScript" src="https://skillicons.dev/icons?i=js" width="48" height="48"></a>
-<a href="https://learn.microsoft.com/dotnet/csharp/" title="C#"><img alt="C#" title="C#" src="https://skillicons.dev/icons?i=cs" width="48" height="48"></a>
-<a href="https://dev.java/" title="Java"><img alt="Java" title="Java" src="https://skillicons.dev/icons?i=java" width="48" height="48"></a>
-</p>
-
-### Frameworks
-
-<p>
-<a href="https://dotnet.microsoft.com/apps/aspnet" title="ASP.NET Core and .NET"><img alt="ASP.NET Core and .NET" title="ASP.NET Core and .NET" src="https://skillicons.dev/icons?i=dotnet" width="48" height="48"></a>
-<a href="https://nextjs.org/" title="Next.js"><img alt="Next.js" title="Next.js" src="https://skillicons.dev/icons?i=nextjs" width="48" height="48"></a>
-<a href="https://tailwindcss.com/" title="Tailwind CSS"><img alt="Tailwind CSS" title="Tailwind CSS" src="https://skillicons.dev/icons?i=tailwind" width="48" height="48"></a>
-</p>
-
-### Libraries
-
-<p>
-<a href="https://react.dev/" title="React"><img alt="React" title="React" src="https://skillicons.dev/icons?i=react" width="48" height="48"></a>
-<a href="https://mui.com/material-ui/" title="Material UI"><img alt="Material UI" title="Material UI" src="https://skillicons.dev/icons?i=materialui" width="48" height="48"></a>
-</p>
-
-### Tools
-
-<p>
-<a href="https://www.microsoft.com/sql-server" title="Microsoft SQL Server"><img alt="Microsoft SQL Server" title="Microsoft SQL Server" src="./assets/sql-server.svg" width="48" height="48"></a>
-<a href="https://www.postgresql.org/" title="PostgreSQL"><img alt="PostgreSQL" title="PostgreSQL" src="https://skillicons.dev/icons?i=postgres" width="48" height="48"></a>
-<a href="https://www.docker.com/" title="Docker"><img alt="Docker" title="Docker" src="https://skillicons.dev/icons?i=docker" width="48" height="48"></a>
-<a href="https://git-scm.com/" title="Git"><img alt="Git" title="Git" src="https://skillicons.dev/icons?i=git" width="48" height="48"></a>
-<a href="https://github.com/" title="GitHub"><img alt="GitHub" title="GitHub" src="https://skillicons.dev/icons?i=github" width="48" height="48"></a>
-<a href="https://github.com/features/actions" title="GitHub Actions"><img alt="GitHub Actions" title="GitHub Actions" src="https://skillicons.dev/icons?i=githubactions" width="48" height="48"></a>
-<a href="https://vercel.com/" title="Vercel"><img alt="Vercel" title="Vercel" src="https://skillicons.dev/icons?i=vercel" width="48" height="48"></a>
-</p>
-
-### Operating systems
-
-<p>
-<a href="https://www.kernel.org/" title="Linux"><img alt="Linux" title="Linux" src="https://skillicons.dev/icons?i=linux" width="48" height="48"></a>
-</p>
-
-## Contribution snake
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/weihanchen0725/weihanchen0725/main/assets/snake-dark.svg">
   <img alt="An animated snake stays inside the contribution grid and grows by one segment for each green cell it consumes. Each round restarts after the grid is cleared." src="./assets/snake-light.svg" width="100%">
@@ -77,22 +26,41 @@ I replace legacy C# Web Forms pages with React, TypeScript, and ASP.NET Core whi
 <!-- An SVG keeps GitHub's Mermaid pan/zoom toolbar from covering the final node on phones. -->
 <img alt="Animated migration workflow. Open a page, check for Web Forms, write the React version, retire the old page, and repeat." src="./assets/workflow.svg" width="480" height="566" loading="lazy" decoding="async">
 
-## Performance review
-
-[Explore the interactive 3D calendar](https://weihanchen0725.github.io/weihanchen0725/). Rotate the calendar, zoom, and select a day to see its contribution count.
-
 <a href="https://weihanchen0725.github.io/weihanchen0725/" title="Open the interactive 3D contribution calendar"><img alt="3D contribution calendar. Open the interactive calendar to rotate, zoom, and inspect individual days." src="./profile-3d-contrib/profile-terminal.svg" width="100%"></a>
 
 <img alt="GitHub metrics for weihanchen0725, presented as a terminal session" src="./assets/metrics.svg">
 
-## AI agents
-
 <p>
 <a href="https://github.com/features/copilot" title="GitHub Copilot"><img alt="GitHub Copilot" title="GitHub Copilot" src="https://img.shields.io/badge/Copilot-161b22?style=for-the-badge&logo=githubcopilot&logoColor=5af78e"></a>
-<a href="https://openai.com/codex/" title="OpenAI Codex"><img alt="OpenAI Codex" title="OpenAI Codex" src="https://img.shields.io/badge/Codex-161b22?style=for-the-badge"></a>
+<a href="https://openai.com/codex/" title="OpenAI Codex"><img alt="" src="./assets/openai.svg" width="22" height="22"> <img alt="OpenAI Codex" title="OpenAI Codex" src="https://img.shields.io/badge/Codex-161b22?style=for-the-badge"></a>
 <a href="https://claude.ai/" title="Claude"><img alt="Claude" title="Claude" src="https://img.shields.io/badge/Claude-161b22?style=for-the-badge&logo=claude&logoColor=5af78e"></a>
 <a href="https://gemini.google.com/" title="Google Gemini"><img alt="Google Gemini" title="Google Gemini" src="https://img.shields.io/badge/Gemini-161b22?style=for-the-badge&logo=googlegemini&logoColor=5af78e"></a>
-<a href="https://grok.com/" title="Grok"><img alt="Grok" title="Grok" src="https://img.shields.io/badge/Grok-161b22?style=for-the-badge"></a>
+<a href="https://grok.com/" title="Grok"><img alt="" src="./assets/xai.svg" width="22" height="22"> <img alt="Grok" title="Grok" src="https://img.shields.io/badge/Grok-161b22?style=for-the-badge"></a>
 </p>
 
-These are agent links, not authorship claims. GitHub records the [contributors](https://github.com/weihanchen0725/weihanchen0725/graphs/contributors) from commit history.
+<!-- Each icon has its own hover title and matches an icon in the globe. -->
+<p>
+<a href="https://www.typescriptlang.org/" title="TypeScript"><img alt="TypeScript" title="TypeScript" src="https://skillicons.dev/icons?i=ts" width="48" height="48"></a>
+<a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" title="JavaScript"><img alt="JavaScript" title="JavaScript" src="https://skillicons.dev/icons?i=js" width="48" height="48"></a>
+<a href="https://learn.microsoft.com/dotnet/csharp/" title="C#"><img alt="C#" title="C#" src="https://skillicons.dev/icons?i=cs" width="48" height="48"></a>
+<a href="https://dev.java/" title="Java"><img alt="Java" title="Java" src="https://skillicons.dev/icons?i=java" width="48" height="48"></a>
+<a href="https://developer.mozilla.org/en-US/docs/Web/HTML" title="HTML"><img alt="HTML" title="HTML" src="https://skillicons.dev/icons?i=html" width="48" height="48"></a>
+<a href="https://developer.mozilla.org/en-US/docs/Web/CSS" title="CSS"><img alt="CSS" title="CSS" src="https://skillicons.dev/icons?i=css" width="48" height="48"></a>
+<a href="https://dotnet.microsoft.com/apps/aspnet" title="ASP.NET Core and .NET"><img alt="ASP.NET Core and .NET" title="ASP.NET Core and .NET" src="https://skillicons.dev/icons?i=dotnet" width="48" height="48"></a>
+<a href="https://nextjs.org/" title="Next.js"><img alt="Next.js" title="Next.js" src="https://skillicons.dev/icons?i=nextjs" width="48" height="48"></a>
+<a href="https://tailwindcss.com/" title="Tailwind CSS"><img alt="Tailwind CSS" title="Tailwind CSS" src="https://skillicons.dev/icons?i=tailwind" width="48" height="48"></a>
+<a href="https://react.dev/" title="React"><img alt="React" title="React" src="https://skillicons.dev/icons?i=react" width="48" height="48"></a>
+<a href="https://mui.com/material-ui/" title="Material UI"><img alt="Material UI" title="Material UI" src="https://skillicons.dev/icons?i=materialui" width="48" height="48"></a>
+<a href="https://www.microsoft.com/sql-server" title="Microsoft SQL Server"><img alt="Microsoft SQL Server" title="Microsoft SQL Server" src="./assets/sql-server.svg" width="48" height="48"></a>
+<a href="https://www.mysql.com/" title="MySQL"><img alt="MySQL" title="MySQL" src="https://skillicons.dev/icons?i=mysql" width="48" height="48"></a>
+<a href="https://www.postgresql.org/" title="PostgreSQL"><img alt="PostgreSQL" title="PostgreSQL" src="https://skillicons.dev/icons?i=postgres" width="48" height="48"></a>
+<a href="https://www.docker.com/" title="Docker"><img alt="Docker" title="Docker" src="https://skillicons.dev/icons?i=docker" width="48" height="48"></a>
+<a href="https://git-scm.com/" title="Git"><img alt="Git" title="Git" src="https://skillicons.dev/icons?i=git" width="48" height="48"></a>
+<a href="https://github.com/" title="GitHub"><img alt="GitHub" title="GitHub" src="https://skillicons.dev/icons?i=github" width="48" height="48"></a>
+<a href="https://github.com/features/actions" title="GitHub Actions"><img alt="GitHub Actions" title="GitHub Actions" src="https://skillicons.dev/icons?i=githubactions" width="48" height="48"></a>
+<a href="https://vercel.com/" title="Vercel"><img alt="Vercel" title="Vercel" src="https://skillicons.dev/icons?i=vercel" width="48" height="48"></a>
+<a href="https://code.visualstudio.com/" title="Visual Studio Code"><img alt="Visual Studio Code" title="Visual Studio Code" src="https://skillicons.dev/icons?i=vscode" width="48" height="48"></a>
+<a href="https://www.kernel.org/" title="Linux"><img alt="Linux" title="Linux" src="https://skillicons.dev/icons?i=linux" width="48" height="48"></a>
+<a href="https://www.microsoft.com/windows" title="Windows"><img alt="Windows" title="Windows" src="https://skillicons.dev/icons?i=windows" width="48" height="48"></a>
+<a href="https://www.apple.com/macos/" title="macOS"><img alt="macOS" title="macOS" src="https://skillicons.dev/icons?i=apple" width="48" height="48"></a>
+</p>

@@ -66,10 +66,11 @@ const TITLE_H = 44;
 const PAD_X = L.pad;
 const SPHERE = L.sphere;
 
-// The sphere uses a selection of the tools listed individually in the README.
+// The sphere and README icon row contain the same tools.
 const ICONS = [
   "react", "ts", "cs", "dotnet", "nextjs", "postgres", "docker", "linux",
   "vercel", "github", "materialui", "tailwind", "js", "java", "git", "githubactions",
+  "sql-server", "mysql", "windows", "apple", "html", "css", "vscode",
 ];
 
 const SPIN_SECONDS = 36;
@@ -114,7 +115,8 @@ async function fetchStats() {
 async function loadIcons() {
   return Promise.all(
     ICONS.map(async (name) => {
-      const raw = await readFile(join(here, "icons", `${name}.svg`));
+      const path = name === "sql-server" ? join(here, "../../assets/sql-server.svg") : join(here, "icons", `${name}.svg`);
+      const raw = await readFile(path);
       return { name, data: raw.toString("base64") };
     }),
   );
