@@ -1,0 +1,11 @@
+{
+  "type": "normal",
+  "fileName": "profile-terminal.svg",
+  "backgroundColor": "#0d1117",
+  "foregroundColor": "#e6edf3",
+  "strongColor": "#5af78e",
+  "weakColor": "#8b949e",
+  "radarColor": "#5af78e",
+  "growingAnimation": true,
+  "contribColors": ["#161b22", "#12432b", "#1d7a45", "#2fbf65", "#5af78e"]
+}

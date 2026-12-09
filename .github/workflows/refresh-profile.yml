@@ -1,0 +1,102 @@
+# Regenerates every image the profile README embeds, then commits them in a single commit.
+#   assets/hero.svg, assets/hero-compact.svg  three.js terminal hero (.github/profile/render-hero.mjs)
+#   profile-3d-contrib/profile-terminal.svg   3D contribution calendar (yoshi389111/github-profile-3d-contrib)
+#   assets/snake-dark.svg, snake-light.svg    contribution snake (Platane/snk)
+#   assets/metrics.svg                        lowlighter/metrics, only once the METRICS_TOKEN secret exists
+name: Refresh profile
+
+on:
+  schedule:
+    # Daily at 12:00 UTC, early morning in Santa Clara, so the previous day's contributions are counted.
+    - cron: "0 12 * * *"
+  workflow_dispatch:
+  # Re-render right away when the generator or its settings change.
+  push:
+    branches: [main]
+    paths:
+      - ".github/profile/**"
+      - ".github/profile-3d.json"
+      - ".github/workflows/refresh-profile.yml"
+
+permissions:
+  contents: write
+
+# A second run waits for the first instead of racing it to push.
+concurrency:
+  group: refresh-profile
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    env:
+      # `if:` cannot read secrets directly; mirroring the secret into env lets the metrics steps skip cleanly.
+      METRICS_TOKEN: ${{ secrets.METRICS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: 3D contribution calendar
+        uses: yoshi389111/github-profile-3d-contrib@v0.9.3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+          SETTING_JSON: .github/profile-3d.json
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: .github/profile/package-lock.json
+
+      # three.js projects the icon sphere here at build time; the SVG only replays the baked keyframes.
+      - name: Hero banner
+        working-directory: .github/profile
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          npm ci
+          npm run render
+
+      - name: Contribution snake
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            assets/snake-dark.svg?palette=github-dark&color_snake=#5af78e&color_dots=#161b22,#12432b,#1d7a45,#2fbf65,#5af78e
+            assets/snake-light.svg?palette=github-light&color_snake=#1a7f37
+
+      # lowlighter/metrics rejects GITHUB_TOKEN because it reads data outside this repository.
+      # It needs a classic personal access token (no scopes required) stored as the METRICS_TOKEN secret.
+      # Until then these two steps skip and assets/metrics.svg keeps its placeholder.
+      - name: Metrics
+        if: env.METRICS_TOKEN != ''
+        uses: lowlighter/metrics@v3.34
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
+          user: ${{ github.repository_owner }}
+          template: terminal
+          filename: metrics.svg
+          # Render only; the commit step below publishes it with everything else.
+          output_action: none
+          base: header, activity, community, repositories
+          config_timezone: America/Los_Angeles
+          plugin_languages: yes
+
+      - name: Collect metrics render
+        if: env.METRICS_TOKEN != ''
+        # The metrics container writes as root into /metrics_renders.
+        run: sudo cp /metrics_renders/metrics.svg assets/metrics.svg && sudo chown "$(id -u):$(id -g)" assets/metrics.svg
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets profile-3d-contrib
+          if git diff --cached --quiet; then
+            echo "Images unchanged; nothing to commit."
+            exit 0
+          fi
+          git commit -m "chore: refresh profile images"
+          # Rebase in case main moved while the images were rendering.
+          git pull --rebase
+          git push

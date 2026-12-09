@@ -1,0 +1,13 @@
+{
+  "name": "weihanchen0725-profile-assets",
+  "private": true,
+  "type": "module",
+  "description": "Renders the animated SVGs used by the profile README.",
+  "scripts": {
+    "render": "node render-hero.mjs --layout wide && node render-hero.mjs --layout compact"
+  },
+  "dependencies": {
+    "subset-font": "^2.10.0",
+    "three": "^0.187.0"
+  }
+}
